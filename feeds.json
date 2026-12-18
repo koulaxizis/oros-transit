@@ -1,0 +1,44 @@
+{
+  "feeds": [
+    {
+      "id": "athens-bus",
+      "area": "athens",
+      "name": { "en": "Athens buses and trolleys (OSY)", "el": "Λεωφορεία και τρόλεϊ Αθήνας (ΟΣΥ)", "de": "Athen Busse und Trolleybusse (OSY)" },
+      "source": { "datagov": "dromologia-odikon-sygkoinonion-leoforeia-trolei" },
+      "licence": { "id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/", "by": "OASA / OSY via data.gov.gr" }
+    },
+    {
+      "id": "athens-rail",
+      "area": "athens",
+      "name": { "en": "Athens metro, ISAP and tram (STASY)", "el": "Μετρό, ΗΣΑΠ και τραμ Αθήνας (ΣΤΑΣΥ)", "de": "Athen Metro, ISAP und Straßenbahn (STASY)" },
+      "source": { "datagov": "dromologia-statheron-sygkoinonion-metro-isap-tram" },
+      "fallback": { "url": "https://gtfs.sorunome.de/athensmetro.zip", "page": "https://gtfs.sorunome.de/" },
+      "licence": { "id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/", "by": "OASA / STASY via data.gov.gr" }
+    },
+    {
+      "id": "thessaloniki-bus",
+      "area": "thessaloniki",
+      "name": { "en": "Thessaloniki city buses (OASTH)", "el": "Αστικά λεωφορεία Θεσσαλονίκης (ΟΑΣΘ)", "de": "Thessaloniki Stadtbusse (OASTH)" },
+      "source": { "datagov": "dedomena-astikon-sygkoinonion-p-e-thessalonikis", "pick": "/\\d{8}_gtfs\\.zip$" },
+      "licence": { "id": "CC-BY-4.0", "url": "https://creativecommons.org/licenses/by/4.0/", "by": "OSETH via data.gov.gr" }
+    },
+    {
+      "id": "thessaloniki-metro",
+      "area": "thessaloniki",
+      "name": { "en": "Thessaloniki metro", "el": "Μετρό Θεσσαλονίκης", "de": "Thessaloniki Metro" },
+      "enabled": false,
+      "why": "The feed's licence is not stated yet; the Thessaloniki metro stays on Transitous until it is.",
+      "source": { "url": "https://gtfs.sorunome.de/thessmetro.zip", "page": "https://gtfs.sorunome.de/" },
+      "licence": { "id": "unknown", "url": "", "by": "gtfs.sorunome.de" }
+    },
+    {
+      "id": "hellenic-train",
+      "area": "greece",
+      "enabled": false,
+      "why": "The feed's licence is not stated yet; Hellenic Train stays on Transitous until it is.",
+      "name": { "en": "Hellenic Train and Proastiakos", "el": "Hellenic Train και Προαστιακός", "de": "Hellenic Train und Proastiakos" },
+      "source": { "url": "https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip", "page": "https://jbb.ghsq.de/" },
+      "licence": { "id": "unknown", "url": "", "by": "jbb.ghsq.de" }
+    }
+  ]
+}

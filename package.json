@@ -1,0 +1,13 @@
+{
+  "name": "oros-transit",
+  "private": true,
+  "description": "Nightly orOS transit packs from official open GTFS data",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build/main.mjs",
+    "test": "node --test test/*.test.mjs",
+    "csp": "node build/csp.mjs"
+  }
+}
