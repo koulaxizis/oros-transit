@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RE6C/RktTEpvIR7XxjCyntapHmRYjJCHiztNhSBAO8g='; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>orOS transit packs</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; background: #fafafa; }
+  @media (prefers-color-scheme: dark) { body { color: #e8e8e8; background: #151515; } a { color: #8cb4ff; } }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #8884; vertical-align: top; }
+  .stale { color: #b00020; }
+  small { opacity: .75; }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>orOS transit packs</h1>
+<p>Timetables for <a href="https://useoros.online">orOS</a> Maps, built every night from the official open GTFS data, so stop boards and routes work without internet. Free, no tracking.</p>
+<p lang="el">Δρομολόγια για τους Χάρτες του <a href="https://useoros.online">orOS</a>, φτιαγμένα κάθε νύχτα από τα επίσημα ανοιχτά δεδομένα GTFS, ώστε οι πίνακες στάσεων και οι διαδρομές να δουλεύουν και χωρίς ίντερνετ. Δωρεάν, χωρίς παρακολούθηση.</p>
+<div class="wrap"><table>
+  <thead><tr><th>Pack / Πακέτο</th><th>Valid / Ισχύει</th><th>Size</th><th>Source &amp; licence / Πηγή και άδεια</th></tr></thead>
+  <tbody id="rows"><tr><td colspan="4">…</td></tr></tbody>
+</table></div>
+<p><small id="built"></small></p>
+<p><small>Code: <a href="https://github.com/koulaxizis/oros-transit">github.com/koulaxizis/oros-transit</a> (MIT). Data: each source's licence, listed above.</small></p>
+<script>
+(function () {
+  "use strict";
+  function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function day(n) { n = String(n || ""); return n.length === 8 ? n.slice(0, 4) + "-" + n.slice(4, 6) + "-" + n.slice(6) : "?"; }
+  function link(url, text) {
+    if (!/^https:\/\//.test(url || "")) return el("span", text);
+    var a = el("a", text); a.href = url; a.rel = "noopener"; return a;
+  }
+  fetch("manifest.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) {
+    var body = document.getElementById("rows");
+    body.textContent = "";
+    (m.packs || []).forEach(function (p) {
+      var tr = el("tr");
+      var n = el("td");
+      n.appendChild(el("div", (p.name && p.name.en) || p.id));
+      n.appendChild(el("small", (p.name && p.name.el) || ""));
+      if (p.stale) n.appendChild(el("div", "Update failed, previous pack kept / Η ενημέρωση απέτυχε, κρατήθηκε το προηγούμενο", "stale"));
+      tr.appendChild(n);
+      var v = el("td", day(p.valid && p.valid.from) + " → " + day(p.valid && p.valid.to));
+      if (p.estimate && p.estimate.days) v.appendChild(el("div", p.estimate.days + " estimated days / μέρες εκτίμησης"));
+      tr.appendChild(v);
+      tr.appendChild(el("td", Math.round((p.bytes || 0) / 1024) + " KB"));
+      var s = el("td");
+      s.appendChild(link(p.source && p.source.page, (p.licence && p.licence.by) || "source"));
+      s.appendChild(el("span", " · "));
+      s.appendChild(link(p.licence && p.licence.url, (p.licence && p.licence.id) || ""));
+      tr.appendChild(s);
+      body.appendChild(tr);
+    });
+    document.getElementById("built").textContent = "Built / Φτιάχτηκε: " + (m.built || "?");
+  }).catch(function () {
+    document.getElementById("rows").textContent = "";
+    document.getElementById("built").textContent = "manifest.json could not be read.";
+  });
+})();
+</script>
+</body>
+</html>
