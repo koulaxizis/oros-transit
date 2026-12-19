@@ -84,7 +84,9 @@ export async function run(o) {
         modes: info.modes,
         source: src, licence: f.licence,
       });
-      log.push(f.id + ": ok, " + info.stops + " stops, " + info.trips + " trips, " + info.estDays + " estimated days" + (info.warn.length ? "; " + info.warn.join("; ") : ""));
+      log.push(f.id + ": ok, " + info.stops + " stops, " + info.trips + " trips, official " + pack.valid.from + "-" + pack.valid.to +
+        ", window from " + pack.d0 + ": " + info.estDays + " estimated days (" + info.filled + " filled, " + info.extended + " extended), " +
+        info.emptyDays + " days without trips" + (info.warn.length ? "; " + info.warn.join("; ") : ""));
     } catch (e) {
       failed++;
       const prev = o.dirs[f.id] ? null : await previous(f.id);
