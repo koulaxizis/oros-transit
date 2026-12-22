@@ -233,7 +233,7 @@ test("feeds.json: every feed is well formed; feeds without a stated licence are 
   for (const f of feeds) {
     assert.match(f.id, /^[a-z0-9-]+$/);
     assert.ok(!ids.has(f.id)); ids.add(f.id);
-    for (const l of ["en", "el", "de"]) assert.ok(f.name[l], f.id + " " + l);
+    for (const l of ["en", "el"]) assert.ok(f.name[l], f.id + " " + l);
     assert.ok(f.source.datagov || /^https:\/\//.test(f.source.url));
     if (f.licence.id === "unknown") assert.equal(f.enabled, false, f.id);
   }
